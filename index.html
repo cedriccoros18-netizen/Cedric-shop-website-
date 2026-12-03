@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Community</title>
+  <meta name="description" content="Welcome to the MinataFRFK Community!">
 
-  <!-- Website sharing preview -->
   <meta property="og:title" content="Community">
   <meta property="og:site_name" content="Community">
   <meta property="og:description" content="Welcome to the MinataFRFK Community!">
@@ -19,101 +19,96 @@
 
   <style>
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     body {
-      font-family: Arial, sans-serif;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at top, #123b78, transparent 45%),
-        linear-gradient(135deg, #050816, #0b1530, #050816);
-      color: white;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       padding: 20px;
+      font-family: Arial, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at top, #123b78 0%, transparent 45%),
+        linear-gradient(135deg, #050914, #080d1b, #02040a);
     }
 
-    .container {
+    .card {
       width: 100%;
       max-width: 440px;
-      padding: 35px 25px;
+      padding: 38px 25px;
       text-align: center;
-      background: rgba(16, 30, 58, 0.85);
-      border: 1px solid rgba(65, 150, 255, 0.4);
+      background: rgba(12, 23, 43, 0.88);
+      border: 1px solid rgba(55, 145, 255, 0.4);
       border-radius: 22px;
       box-shadow: 0 0 35px rgba(0, 110, 255, 0.2);
     }
 
-    .logo {
-      width: 75px;
-      height: 75px;
-      margin: 0 auto 20px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #168cff, #5944ff);
-      font-size: 30px;
-      font-weight: bold;
-      box-shadow: 0 0 25px #168cff80;
-    }
-
     h1 {
-      font-size: 30px;
-      color: #65b5ff;
-      margin-bottom: 15px;
-      letter-spacing: 1px;
+      font-size: 34px;
+      margin-bottom: 14px;
+      color: #ffffff;
+      text-shadow: 0 0 15px #168cff;
     }
 
     .description {
-      color: #c5d5ec;
-      line-height: 1.7;
-      font-size: 14px;
+      color: #c5d7ef;
+      font-size: 15px;
+      line-height: 1.6;
       margin-bottom: 25px;
     }
 
     .join-button {
       display: block;
       width: 100%;
-      padding: 17px;
-      background: linear-gradient(90deg, #087cff, #5550ff);
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 16px;
+      padding: 16px;
       border-radius: 12px;
-      letter-spacing: 1px;
-      box-shadow: 0 5px 25px #087cff55;
-      transition: 0.3s;
+      background: linear-gradient(90deg, #0878ff, #00b7ff);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(0, 140, 255, 0.35);
     }
 
-    .join-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px #087cff99;
+    .community-link {
+      display: block;
+      margin-top: 16px;
+      color: #75bdff;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      text-decoration: underline;
+    }
+
+    .note {
+      margin-top: 25px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #aebed3;
+      font-size: 12px;
+      line-height: 1.6;
     }
 
     footer {
-      color: #7188aa;
-      font-size: 12px;
       margin-top: 25px;
+      color: #71839d;
+      font-size: 11px;
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
-
-    <div class="logo">M</div>
-
+  <main class="card">
     <h1>MinataFRFK</h1>
 
     <p class="description">
-      Welcome to our community!
-      Click below to visit our community page.
+      Join our community to access community updates and information.
     </p>
 
     <a
@@ -124,10 +119,21 @@
       JOIN COMMUNITY
     </a>
 
+    <a
+      class="community-link"
+      href="https://www.roblox.ly/communities/2820768558/MinataFRFK"
+      target="_blank"
+      rel="noopener noreferrer">
+      https://www.roblox.ly/communities/2820768558/MinataFRFK
+    </a>
+
+    <div class="note">
+      NOTE: Never share your Roblox password or personal information on unverified websites.
+    </div>
+
     <footer>
       © 2026 MinataFRFK Community
     </footer>
-
-  </div>
+  </main>
 </body>
 </html>
