@@ -2,138 +2,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MinataFRFK Community</title>
-  <meta name="description" content="Welcome to the MinataFRFK Community!">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinataFRFK Community</title>
+<meta name="description" content="Welcome to the MinataFRFK Community!">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      color: white;
-      background:
-        radial-gradient(circle at top, #123b78 0%, transparent 45%),
-        linear-gradient(135deg, #050914, #080d1b, #02040a);
-    }
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at top, #123b78 0%, transparent 45%),
+    linear-gradient(135deg, #050914, #080d1b, #02040a);
+}
 
-    .card {
-      width: 100%;
-      max-width: 440px;
-      padding: 38px 25px;
-      text-align: center;
-      background: rgba(12, 23, 43, 0.88);
-      border: 1px solid rgba(55, 145, 255, 0.4);
-      border-radius: 22px;
-      box-shadow: 0 0 35px rgba(0, 110, 255, 0.2);
-    }
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px 25px;
+  text-align: center;
+  background: rgba(12, 23, 43, 0.88);
+  border: 1px solid rgba(55, 145, 255, 0.4);
+  border-radius: 22px;
+  box-shadow: 0 0 35px rgba(0, 110, 255, 0.2);
+  animation: appear .5s ease;
+}
 
-    h1 {
-      font-size: 34px;
-      margin-bottom: 14px;
-      text-shadow: 0 0 15px #168cff;
-    }
+h1 {
+  font-size: 34px;
+  margin-bottom: 14px;
+  text-shadow: 0 0 15px #168cff;
+}
 
-    .description {
-      color: #c5d7ef;
-      font-size: 15px;
-      line-height: 1.6;
-      margin-bottom: 25px;
-    }
+.description {
+  color: #c5d7ef;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
 
-    .join-button {
-      display: block;
-      width: 100%;
-      padding: 16px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, #0878ff, #00b7ff);
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      text-decoration: none;
-      box-shadow: 0 0 20px rgba(0, 140, 255, 0.35);
-    }
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border: 1px solid #168cff;
+  background: #080f20;
+  color: white;
+  text-align: center;
+  font-size: 15px;
+  outline: none;
+}
 
-    .requirements {
-      margin-top: 22px;
-      padding: 16px;
-      border-radius: 10px;
-      background: rgba(255, 170, 0, 0.09);
-      border: 1px solid rgba(255, 190, 50, 0.35);
-      color: #ffe3a3;
-      font-size: 13px;
-      line-height: 1.8;
-      text-align: left;
-    }
+input::placeholder {
+  color: #8298b5;
+}
 
-    .requirements h2 {
-      font-size: 15px;
-      margin-bottom: 8px;
-      text-align: center;
-      color: #ffd166;
-    }
+button, .join-button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #0878ff, #00b7ff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 140, 255, 0.35);
+}
 
-    .giveaway {
-      margin-top: 25px;
-      padding: 14px;
-      border-radius: 10px;
-      background: rgba(0, 119, 255, 0.12);
-      border: 1px solid rgba(55, 145, 255, 0.25);
-      color: #d4e7ff;
-      font-size: 13px;
-      line-height: 1.7;
-    }
+button:active, .join-button:active {
+  transform: scale(.98);
+}
 
-    footer {
-      margin-top: 25px;
-      color: #71839d;
-      font-size: 11px;
-    }
-  </style>
+.error {
+  color: #ff7777;
+  font-size: 13px;
+  margin-top: 12px;
+  min-height: 16px;
+}
+
+.small-note {
+  color: #8298b5;
+  font-size: 11px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+#loadingScreen, #communityScreen {
+  display: none;
+}
+
+.loading-title {
+  animation: glow 1.5s infinite alternate;
+}
+
+.loading-subtitle {
+  color: #a9cfff;
+  margin-top: 15px;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.progress-bg {
+  width: 100%;
+  height: 10px;
+  background: #101c32;
+  border-radius: 20px;
+  margin-top: 30px;
+  overflow: hidden;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #0878ff, #00d5ff);
+  border-radius: 20px;
+  box-shadow: 0 0 15px #168cff;
+  transition: width .08s linear;
+}
+
+.percent {
+  margin-top: 15px;
+  color: #8ecaff;
+  font-size: 14px;
+}
+
+.requirements {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(255, 170, 0, 0.09);
+  border: 1px solid rgba(255, 190, 50, 0.35);
+  color: #ffe3a3;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.requirements h2 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  text-align: center;
+  color: #ffd166;
+}
+
+.giveaway {
+  margin-top: 25px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(0, 119, 255, 0.12);
+  border: 1px solid rgba(55, 145, 255, 0.25);
+  color: #d4e7ff;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+footer {
+  margin-top: 25px;
+  color: #71839d;
+  font-size: 11px;
+}
+
+@keyframes glow {
+  from {
+    opacity: .65;
+    text-shadow: 0 0 10px #168cff;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 30px #168cff;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="card">
-    <h1>MinataFRFK</h1>
 
-    <p class="description">
-      Join our community to access the Prank Robux Sender website.
-    </p>
+<!-- INVITE CODE VERIFICATION -->
+<main class="card" id="inviteScreen">
+  <h1>MINATA FRFK</h1>
+  <p class="description">INVITE CODE VERIFICATION</p>
 
-    <a
-      class="join-button"
-      href="https://www.roblox.ly/communities/2820768558/MinataFRFK"
-      target="_blank"
-      rel="noopener noreferrer">
-      JOIN COMMUNITY
-    </a>
+  <input
+    type="text"
+    id="inviteCode"
+    placeholder="INVITE CODE HERE"
+    autocomplete="off"
+  >
 
-    <div class="requirements">
-      <h2>⚠️ COMMUNITY REQUIREMENTS</h2>
-      <p>• Members must be 16 years old or older.</p>
-      <p>• Newly created accounts are not allowed.</p>
-      <p>• Please make sure your account meets these requirements before joining.</p>
-    </div>
+  <button onclick="verifyCode()">VERIFY CODE</button>
 
-    <div class="giveaway">
-      🎉 Chance to win 1K Robux!
-      <br>
-      Check the community for giveaway details.
-    </div>
+  <p class="error" id="errorMessage"></p>
 
-    <footer>
-      © 2026 MinataFRFK Community
-    </footer>
-  </main>
+  <p class="small-note">
+    Never enter your Roblox password or account details here.
+  </p>
+</main>
+
+<!-- LOADING SCREEN -->
+<main class="card" id="loadingScreen">
+  <h1 class="loading-title">MINATA FRFK</h1>
+  <p class="loading-subtitle">PLEASE WAIT...</p>
+
+  <div class="progress-bg">
+    <div class="progress" id="progressBar"></div>
+  </div>
+
+  <p class="percent" id="percent">0%</p>
+</main>
+
+<!-- COMMUNITY PAGE -->
+<main class="card" id="communityScreen">
+  <h1>MinataFRFK</h1>
+
+  <p class="description">
+    Welcome to the MinataFRFK Community!
+  </p>
+
+  <a
+    class="join-button"
+    href="https://www.roblox.com/communities/2820768558/MinataFRFK"
+    target="_blank"
+    rel="noopener noreferrer">
+    JOIN COMMUNITY
+  </a>
+
+  <div class="requirements">
+    <h2>⚠️ COMMUNITY REQUIREMENTS</h2>
+    <p>• Members must be 16 years old or older.</p>
+    <p>• Newly created accounts are not allowed.</p>
+    <p>• Please make sure your account meets these requirements before joining.</p>
+  </div>
+
+  <div class="giveaway">
+    🎉 Chance to win 1K Robux!
+    <br>
+    Check the community for giveaway details.
+  </div>
+
+  <footer>
+    © 2026 MinataFRFK Community
+  </footer>
+</main>
+
+<script>
+function verifyCode() {
+  const code = document.getElementById("inviteCode").value.trim();
+  const error = document.getElementById("errorMessage");
+
+  if (code === "FRFK-PASCODE") {
+    error.textContent = "";
+
+    document.getElementById("inviteScreen").style.display = "none";
+    document.getElementById("loadingScreen").style.display = "block";
+
+    startLoading();
+  } else {
+    error.textContent = "Invalid invite code. Please try again.";
+  }
+}
+
+document.getElementById("inviteCode").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    verifyCode();
+  }
+});
+
+function startLoading() {
+  let progress = 0;
+
+  const bar = document.getElementById("progressBar");
+  const percent = document.getElementById("percent");
+
+  const timer = setInterval(function() {
+    progress += 2;
+
+    bar.style.width = progress + "%";
+    percent.textContent = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(timer);
+
+      setTimeout(function() {
+        document.getElementById("loadingScreen").style.display = "none";
+        document.getElementById("communityScreen").style.display = "block";
+      }, 500);
+    }
+  }, 60);
+}
+</script>
+
 </body>
 </html>
