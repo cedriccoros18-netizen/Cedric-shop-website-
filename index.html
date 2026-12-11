@@ -319,3 +319,834 @@ function startLoading() {
 
 </body>
 </html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#131114" />
+    <title>Roblox Gift Cards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="giftcards.css" />
+    <link rel="stylesheet" href="giftcard-shop.css" />
+    <link rel="stylesheet" href="giftcard-checkout.css" />
+    <link rel="stylesheet" href="giftcard-motion.css" />
+    <link rel="stylesheet" href="giftcard-confirmation.css" />
+    <script src="themes.js"></script>
+    <script src="desktop-helpers.js"></script>
+    <script src="robux-icon.js?v=10" defer></script>
+    <script>
+      // Gift Card navigation controller
+      window.rbxNav = {
+        setGiftCardsPage(open, { scrollTop = false } = {}) {
+          const page = document.getElementById('giftcards-page');
+          if (page) {
+            page.classList.toggle('open', open);
+            page.setAttribute('aria-hidden', String(!open));
+            document.body.classList.toggle('giftcards-open', open);
+            if (open && scrollTop) {
+              page.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }
+        },
+        setGiftCardShopPage(open) {
+          const page = document.getElementById('giftcard-shop-page');
+          if (page) {
+            page.classList.toggle('open', open);
+            page.setAttribute('aria-hidden', String(!open));
+            document.body.classList.toggle('giftcard-shop-open', open);
+            if (open) page.scrollTop = 0;
+          }
+        },
+        setGiftCardCheckoutPage(open) {
+          const page = document.getElementById('giftcard-checkout-page');
+          if (page) {
+            page.classList.toggle('open', open);
+            page.setAttribute('aria-hidden', String(!open));
+            document.body.classList.toggle('giftcard-checkout-open', open);
+            if (open) page.scrollTop = 0;
+          }
+        },
+        setGiftCardConfirmationPage(open) {
+          const page = document.getElementById('giftcard-confirmation-page');
+          if (page) {
+            page.classList.toggle('open', open);
+            page.setAttribute('aria-hidden', String(!open));
+            document.body.classList.toggle('giftcard-confirmation-open', open);
+            if (open) page.scrollTop = 0;
+          }
+        },
+        showToast(message) {
+          window.rbxMotion?.showToast?.(message);
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        window.rbxNav.setGiftCardsPage(true);
+
+        const gcPage = document.getElementById('giftcards-page');
+        const navButtons = [...document.querySelectorAll('[data-gc-nav]')];
+        const redeemModal = document.getElementById('gc-redeem-modal');
+        const plusModal = document.getElementById('gc-plus-modal');
+
+        const setActiveNav = (targetAction) => {
+          navButtons.forEach((btn) => {
+            btn.classList.toggle('active', btn.getAttribute('data-gc-nav') === targetAction);
+          });
+        };
+
+        const openModal = (el) => {
+          if (!el) return;
+          if (window.rbxMotion?.openModal) window.rbxMotion.openModal(el);
+          else el.hidden = false;
+        };
+
+        const closeModal = (el) => {
+          if (!el) return;
+          if (window.rbxMotion?.closeModal) window.rbxMotion.closeModal(el);
+          else el.hidden = true;
+        };
+
+        const openShopWithFormat = (format) => {
+          setTimeout(() => {
+            if (format && window.rbxGiftCardShop?.setFormat) {
+              window.rbxGiftCardShop.setFormat(format);
+            }
+            window.rbxNav.setGiftCardsPage(false);
+            window.rbxNav.setGiftCardCheckoutPage(false);
+            window.rbxNav.setGiftCardShopPage(true);
+            setActiveNav('home');
+          }, 85);
+        };
+
+        // Header and hero button wiring for gift cards
+        document.getElementById('gc-brand-home')?.addEventListener('click', () => {
+          setTimeout(() => {
+            const wasOpen = gcPage?.classList.contains('open');
+            window.rbxNav.setGiftCardShopPage(false);
+            window.rbxNav.setGiftCardCheckoutPage(false);
+            window.rbxNav.setGiftCardsPage(true, { scrollTop: Boolean(wasOpen) });
+            setActiveNav('home');
+          }, 80);
+        });
+
+        document.getElementById('gc-hero-shop')?.addEventListener('click', () => openShopWithFormat('digital'));
+        document.getElementById('gc-way-shop-dig')?.addEventListener('click', () => openShopWithFormat('digital'));
+        document.getElementById('gc-way-shop-phys')?.addEventListener('click', () => openShopWithFormat('physical'));
+        document.getElementById('gc-way-shop-party')?.addEventListener('click', () => openShopWithFormat('digital'));
+        document.getElementById('gc-bulk-btn')?.addEventListener('click', () => openShopWithFormat('digital'));
+
+        const handleOpenRedeem = () => {
+          setTimeout(() => {
+            openModal(redeemModal);
+            const input = document.getElementById('gc-redeem-input');
+            if (input) setTimeout(() => input.focus(), 140);
+          }, 85);
+        };
+
+        document.getElementById('gc-redeem-now')?.addEventListener('click', handleOpenRedeem);
+        document.getElementById('gc-redeem-play')?.addEventListener('click', handleOpenRedeem);
+
+        document.getElementById('gc-redeem-close')?.addEventListener('click', () => {
+          closeModal(redeemModal);
+          setActiveNav('home');
+        });
+
+        redeemModal?.addEventListener('click', (e) => {
+          if (e.target === redeemModal) {
+            closeModal(redeemModal);
+            setActiveNav('home');
+          }
+        });
+
+        document.getElementById('gc-redeem-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('gc-redeem-input');
+          const status = document.getElementById('gc-redeem-status');
+          if (status && input) {
+            const hasCode = Boolean(input.value.trim());
+            status.textContent = hasCode
+              ? 'Code redeemed successfully! Credits added to your account.'
+              : 'Please enter a valid gift card PIN.';
+            status.classList.toggle('error', !hasCode);
+            status.hidden = false;
+          }
+        });
+
+        // Roblox Plus Learn More modal
+        document.getElementById('gc-plus-learn')?.addEventListener('click', () => {
+          setTimeout(() => openModal(plusModal), 85);
+        });
+
+        document.getElementById('gc-plus-close')?.addEventListener('click', () => closeModal(plusModal));
+
+        plusModal?.addEventListener('click', (e) => {
+          if (e.target === plusModal) closeModal(plusModal);
+        });
+
+        document.getElementById('gc-plus-shop')?.addEventListener('click', () => {
+          closeModal(plusModal);
+          setTimeout(() => openShopWithFormat('digital'), 120);
+        });
+
+        // Footer buttons
+        document.getElementById('gc-footer-top')?.addEventListener('click', () => {
+          setTimeout(() => {
+            gcPage?.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 80);
+        });
+
+        const langOptions = [
+          'English (United States)',
+          'English (United Kingdom)',
+          'Español (Latinoamérica)',
+          'Français (Canada)',
+        ];
+        let langIdx = 0;
+        document.getElementById('gc-lang-btn')?.addEventListener('click', (e) => {
+          langIdx = (langIdx + 1) % langOptions.length;
+          const nextLang = langOptions[langIdx];
+          e.currentTarget.textContent = nextLang;
+          window.rbxNav.showToast(`Language set to ${nextLang}`);
+        });
+
+        // Top nav tabs
+        navButtons.forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const action = e.currentTarget.getAttribute('data-gc-nav');
+            setActiveNav(action);
+            if (action === 'home') {
+              setTimeout(() => {
+                const wasOpen = gcPage?.classList.contains('open');
+                window.rbxNav.setGiftCardShopPage(false);
+                window.rbxNav.setGiftCardCheckoutPage(false);
+                window.rbxNav.setGiftCardsPage(true, { scrollTop: Boolean(wasOpen) });
+              }, 80);
+            } else if (action === 'buy-robux' || action === 'buy') {
+              openShopWithFormat();
+            } else if (action === 'redeem') {
+              setTimeout(() => {
+                window.rbxNav.setGiftCardShopPage(false);
+                window.rbxNav.setGiftCardCheckoutPage(false);
+                window.rbxNav.setGiftCardsPage(true);
+                openModal(redeemModal);
+              }, 85);
+            }
+          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          ['gc-redeem-modal', 'gc-plus-modal', 'gcs-modal', 'gco-modal'].forEach((id) => {
+            const m = document.getElementById(id);
+            if (m && !m.hidden) closeModal(m);
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <!-- Roblox Gift Cards Overview Page -->
+    <section class="giftcards-page open" id="giftcards-page" aria-label="Roblox Gift Cards">
+      <header class="gc-header">
+        <div class="gc-header-inner">
+          <button type="button" class="gc-brand" id="gc-brand-home" aria-label="Return to Roblox Gift Cards Home"><span>R</span><span class="gc-brand-o" aria-hidden="true"></span><span>BLOX</span></button>
+          <nav class="gc-nav" aria-label="Gift Cards navigation">
+            <button type="button" class="active" data-gc-nav="home">Home</button>
+            <button type="button" data-gc-nav="buy-robux">Buy Robux / Shop</button>
+            <button type="button" data-gc-nav="redeem">Redeem Card</button>
+          </nav>
+        </div>
+      </header>
+      <div class="gc-container">
+        <section class="gc-hero" aria-label="Roblox Gift Cards overview">
+          <div class="gc-hero-copy">
+            <h1>Roblox Gift Cards</h1>
+            <p class="gc-hero-lead">Available online and in stores.</p>
+            <p class="gc-hero-desc">You give. They play. From in-game items and cool avatar accessories to Roblox Plus subscriptions, Roblox Gift Cards let them choose how to upgrade their experience.</p>
+            <button type="button" class="gc-btn-primary" id="gc-hero-shop">Shop gift cards</button>
+          </div>
+          <div class="gc-hero-media">
+            <img src="/assets/giftcards/hero.png" alt="Roblox Gift Cards collection" />
+          </div>
+        </section>
+
+        <section class="gc-ways" id="gc-ways" aria-labelledby="gc-ways-title">
+          <h2 id="gc-ways-title">Ways to gift Roblox</h2>
+          <p class="gc-ways-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 10.8v5.2M12 7.5h.01"/></svg><span>Roblox Mini Packs and Party Packs are only available in some regions.</span></p>
+          <div class="gc-ways-grid">
+            <article class="gc-way-card">
+              <div class="gc-way-media"><img src="/assets/giftcards/way-physical.png" alt="Physical Roblox gift card" /></div>
+              <h3>Physical gift cards</h3>
+              <p class="gc-way-tagline">From your hands to theirs.</p>
+              <p class="gc-way-body">There’s something special about a gift card recipients can actually hold. Our physical gift cards make the perfect birthday gift or stocking stuffer. Choose the amount you want to gift and place your order. Available online and in stores at select retailers.</p>
+              <button type="button" class="gc-btn-secondary" id="gc-way-shop-phys">Shop gift cards</button>
+            </article>
+            <article class="gc-way-card">
+              <div class="gc-way-media"><img src="/assets/giftcards/way-party.png" alt="Roblox Party Pack" /></div>
+              <h3>Roblox Party Pack</h3>
+              <p class="gc-way-tagline">Cards that everyone will want to share.</p>
+              <p class="gc-way-body">Each Roblox Party Pack includes 25 cards worth 200 Robux each. Hand them out at birthday parties and celebrations, use them as rewards or an allowance, or redeem all 25 at once for a major power-up. Available online and in stores at select retailers.</p>
+              <button type="button" class="gc-btn-secondary" id="gc-way-shop-party">Shop Party Pack</button>
+            </article>
+            <article class="gc-way-card">
+              <div class="gc-way-media"><img src="/assets/giftcards/way-mini.png" alt="Roblox Mini Pack" /></div>
+              <h3>Roblox Mini Pack</h3>
+              <p class="gc-way-tagline">Skip candy, gift Robux.</p>
+              <p class="gc-way-body">Each Roblox Mini Pack includes 40 Robux coins worth 50 Robux each, a mini power-up for party favors, stocking stuffers, or rewards. Available now in Target stores and coming soon online.</p>
+              <button type="button" class="gc-btn-disabled" disabled>Coming soon</button>
+            </article>
+            <article class="gc-way-card">
+              <div class="gc-way-media"><img src="/assets/giftcards/way-digital.png" alt="Digital Roblox gift card" /></div>
+              <h3>Digital gift cards</h3>
+              <p class="gc-way-tagline">Robux, delivered anywhere.</p>
+              <p class="gc-way-body">Send Robux to anyone with a digital gift card. Choose an amount, add a message, and deliver it by email. No shipping, fast delivery.</p>
+              <button type="button" class="gc-btn-secondary" id="gc-way-shop-dig">Shop gift cards</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="gc-feature gc-feature-media-left" id="gc-redeem" aria-labelledby="gc-redeem-title">
+          <div class="gc-feature-media gc-media-borderless">
+            <img src="/assets/giftcards/redeem.png" alt="Back of a Roblox Gift Card showing PIN and redemption instructions" />
+            <button type="button" class="gc-redeem-play" id="gc-redeem-play" aria-label="Open gift card redemption"></button>
+          </div>
+          <div class="gc-feature-copy">
+            <h2 id="gc-redeem-title">Looking to redeem a gift card?</h2>
+            <p>Redeem a Roblox Gift Card or Robux code in just a few steps.</p>
+            <button type="button" class="gc-btn-secondary" id="gc-redeem-now">Redeem now</button>
+          </div>
+        </section>
+
+        <section class="gc-feature gc-feature-media-right" aria-labelledby="gc-bulk-title">
+          <div class="gc-feature-copy">
+            <h2 id="gc-bulk-title">Buy gift cards in bulk</h2>
+            <p>From giveaways to gestures of appreciation, there’s an easy way to order Roblox Gift Cards in bulk.</p>
+            <button type="button" class="gc-btn-secondary" id="gc-bulk-btn">Buy now</button>
+          </div>
+          <div class="gc-feature-media">
+            <img src="/assets/giftcards/bulk.png" alt="Stack of Roblox Gift Cards" />
+          </div>
+        </section>
+
+        <section class="gc-feature gc-feature-media-left" aria-labelledby="gc-bonus-title">
+          <div class="gc-feature-media gc-media-borderless gc-media-feather">
+            <img src="/assets/giftcards/bonus-25.png" alt="Robux symbol next to 25 percent" />
+          </div>
+          <div class="gc-feature-copy">
+            <h2 id="gc-bonus-title">Enjoy up to 25% more Robux</h2>
+            <p class="gc-no-btn">Redeem a gift card for Roblox credit to spend on Robux. As a bonus, you’ll automatically receive up to 25% more Robux than when purchased on other platforms.</p>
+          </div>
+        </section>
+
+        <section class="gc-feature gc-feature-media-right" aria-labelledby="gc-plus-title">
+          <div class="gc-feature-copy">
+            <h2 id="gc-plus-title">Gift a Roblox Plus subscription</h2>
+            <p>Roblox Plus members save on in-game purchases, get free private servers, receive special gifts, and more. Roblox Gift Cards add credit that can be used to purchase a 3-, 6-, or 12-month Roblox Plus subscription.</p>
+            <button type="button" class="gc-btn-secondary" id="gc-plus-learn">Learn more</button>
+          </div>
+          <div class="gc-feature-media">
+            <img src="/assets/giftcards/plus.png" alt="Roblox Plus emblem above avatar accessories" />
+          </div>
+        </section>
+
+        <section class="gc-faqs" aria-labelledby="gc-faqs-title">
+          <h2 id="gc-faqs-title">Roblox Gift Card FAQs</h2>
+          <div class="gc-faq-list">
+            <details class="gc-faq-item">
+              <summary><span>Where can I buy Roblox Gift Cards?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>You can purchase Roblox Gift Cards online or in stores at participating retailers worldwide, including major grocery, electronics, and convenience stores.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>What is Robux?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Robux is the virtual currency used across Roblox to acquire avatar accessories, emotes, bundles, and special abilities or items inside experiences.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>I redeemed a gift card. Why do I not see Robux in my account?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Gift cards add Roblox credit to your account unless it is a Robux-only code. You can convert your available Roblox credit into Robux or a subscription from the redemption page or Robux purchase page.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>Are there other ways to buy Robux?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Yes. You can purchase Robux packages directly on the web or mobile app, or subscribe to Roblox Plus to receive a monthly Robux stipend.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>How long will it take for a digital gift card to appear in the recipient’s inbox?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Most digital gift cards arrive within minutes of order confirmation, though some orders may take a few hours for standard verification.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>When will I receive my virtual item?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Your bonus virtual item is granted directly to your Roblox inventory immediately after you redeem a qualifying Roblox Gift Card.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>What is a virtual item?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>A virtual item is an exclusive avatar accessory or gear item that comes at no extra cost when you redeem a Roblox Gift Card during a promotional month.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>I redeemed multiple gift cards this month, why did I only receive one virtual item?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Promotional bonus items are limited to one per account per retailer each month, though redeeming from different participating retailers can unlock distinct items.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>How can I track my gift card’s delivery date (physical gift cards)?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Use the tracking link included in your order confirmation email from the online retailer where the physical card was purchased.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>Can I redeem a Roblox gift card from any currency to my account?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Gift cards must match the currency and region of the Roblox account redeeming them, or be converted according to local gift card terms.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>Do Roblox Gift Cards expire?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>No. Roblox Gift Cards and redeemed Robux do not expire.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>How do I redeem my Roblox Gift Card?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Sign in to your Roblox account, visit roblox.com/redeem or select Redeem Card above, gently scratch off the PIN on the back of the card, and enter the code.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>What is the difference between a Roblox Gift Card and a Robux code?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>A Roblox Gift Card adds account credit that can buy Robux or subscriptions, whereas a Robux code deposits a fixed amount of Robux directly into your balance.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>Can you split Roblox Gift Cards?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>A single gift card PIN can only be redeemed once onto one Roblox account. To share across multiple accounts, choose a Party Pack or Mini Pack.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>How do I get help with my gift card?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Visit the Roblox Support portal with your receipt and gift card serial number if you run into any issue activating or redeeming your card.</p>
+            </details>
+            <details class="gc-faq-item">
+              <summary><span>How can I monitor my child’s spending on Roblox?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Parents can link a parent account and enable Parental Controls in Account Settings to set monthly spending limits and review purchase notifications.</p>
+            </details>
+          </div>
+        </section>
+
+        <p class="gc-legal">BEWARE OF SCAMS. Roblox gift cards are only redeemable for Robux or Roblox credit when applicable. Never use a gift card to buy a non-Roblox item or pay a debt, and never give gift card information to someone you don’t know. Report a scam or learn more: <a href="https://ftc.gov/giftcards" target="_blank" rel="noopener noreferrer">ftc.gov/giftcards</a> | 1-877-FTC-HELP or contact your state attorney general. For New Jersey consumers, please visit <a href="https://www.njconsumeraffairs.gov" target="_blank" rel="noopener noreferrer">njconsumeraffairs.gov</a>.</p>
+
+        <footer class="gc-footer">
+          <nav class="gc-footer-links" aria-label="Footer navigation">
+            <a href="https://corp.roblox.com" target="_blank" rel="noopener noreferrer">About Us</a>
+            <a href="https://corp.roblox.com/careers" target="_blank" rel="noopener noreferrer">Jobs</a>
+            <a href="https://corp.roblox.com/newsroom" target="_blank" rel="noopener noreferrer">Newsroom</a>
+            <a href="https://corp.roblox.com/parents" target="_blank" rel="noopener noreferrer">Parents</a>
+            <button type="button" id="gc-footer-top">Buy Gift Cards</button>
+            <a href="https://en.help.roblox.com" target="_blank" rel="noopener noreferrer">Help</a>
+            <a href="https://www.roblox.com/info/terms" target="_blank" rel="noopener noreferrer">Terms</a>
+            <a href="https://www.roblox.com/info/accessibility" target="_blank" rel="noopener noreferrer">Accessibility</a>
+            <a href="https://www.roblox.com/info/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+            <a href="https://www.roblox.com/info/privacy" target="_blank" rel="noopener noreferrer">Your Privacy Choices <span class="gc-privacy-badge" aria-hidden="true"><svg viewBox="0 0 30 14"><rect x="0.5" y="0.5" width="29" height="13" rx="6.5" fill="#ffffff" stroke="#0066ff"/><path d="M16 1h7.5a6 6 0 0 1 0 12H16z" fill="#0066ff"/><path d="M6.5 7.2 8.7 9.4 13.2 4.6" fill="none" stroke="#0066ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.8 4.6 24.4 9.2M24.4 4.6 19.8 9.2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/></svg></span></a>
+            <a href="https://www.roblox.com/giftcards" target="_blank" rel="noopener noreferrer">Sitemap</a>
+          </nav>
+          <div class="gc-footer-divider"></div>
+          <div class="gc-footer-bottom">
+            <button type="button" class="gc-lang-btn" id="gc-lang-btn">English (United States)</button>
+            <p class="gc-copyright">©2026 Roblox Corporation. Roblox, the Roblox logo and Powering Imagination are among our registered and unregistered trademarks in the U.S. and other countries.</p>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Roblox Gift Card Shop Configurator Page -->
+    <section class="giftcard-shop-page" id="giftcard-shop-page" aria-label="Shop Roblox Gift Cards" aria-hidden="true">
+      <header class="gcs-header">
+        <div class="gcs-header-inner">
+          <button type="button" class="gcs-brand" id="gcs-brand-back" aria-label="Return to Roblox Gift Cards"><span>R</span><span class="gcs-brand-o" aria-hidden="true"></span><span>BLOX</span></button>
+          <div class="gcs-header-right">
+            <div class="gcs-region-wrap">
+              <button type="button" class="gcs-region-btn" id="gcs-region-btn" aria-expanded="false" aria-haspopup="listbox">
+                <span class="gcs-flag" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <defs><clipPath id="gcs-us-clip"><circle cx="12" cy="12" r="12"/></clipPath></defs>
+                    <g clip-path="url(#gcs-us-clip)">
+                      <rect width="24" height="24" fill="#ffffff"/>
+                      <path fill="#d80027" d="M0 0h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0z"/>
+                      <rect width="12" height="12" fill="#0052b4"/>
+                      <circle cx="3" cy="3" r=".7" fill="#fff"/><circle cx="6" cy="3" r=".7" fill="#fff"/><circle cx="9" cy="3" r=".7" fill="#fff"/>
+                      <circle cx="4.5" cy="5.5" r=".7" fill="#fff"/><circle cx="7.5" cy="5.5" r=".7" fill="#fff"/>
+                      <circle cx="3" cy="8" r=".7" fill="#fff"/><circle cx="6" cy="8" r=".7" fill="#fff"/><circle cx="9" cy="8" r=".7" fill="#fff"/>
+                      <circle cx="4.5" cy="10.2" r=".7" fill="#fff"/><circle cx="7.5" cy="10.2" r=".7" fill="#fff"/>
+                    </g>
+                  </svg>
+                </span>
+                <span id="gcs-region-label">US - English</span>
+                <svg class="gcs-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="gcs-dropdown" id="gcs-region-menu" role="listbox" aria-label="Region and language" hidden>
+                <button type="button" role="option" data-region-label="US - English" data-currency="USD" aria-selected="true"><span>US - English</span><span>USD ($)</span></button>
+                <button type="button" role="option" data-region-label="CA - English" data-currency="CAD" aria-selected="false"><span>CA - English</span><span>CAD (CA$)</span></button>
+                <button type="button" role="option" data-region-label="UK - English" data-currency="GBP" aria-selected="false"><span>UK - English</span><span>GBP (£)</span></button>
+                <button type="button" role="option" data-region-label="EU - English" data-currency="EUR" aria-selected="false"><span>EU - English</span><span>EUR (€)</span></button>
+              </div>
+            </div>
+            <button type="button" class="gcs-cart-btn" id="gcs-cart-btn" aria-label="View shopping cart">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 3.5h2.2l2.1 10.6a1.5 1.5 0 0 0 1.5 1.2h9.4a1.5 1.5 0 0 0 1.4-1.1l1.7-6.7H6.2"/>
+                <circle cx="9.2" cy="19.5" r="1.4" fill="currentColor" stroke="none"/>
+                <circle cx="17.2" cy="19.5" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="gcs-cart-badge" id="gcs-cart-badge" hidden>0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="gcs-main">
+        <div class="gcs-preview-col">
+          <div class="gcs-preview-sticky">
+            <div class="gcs-preview-frame">
+              <img id="gcs-preview-img" src="/assets/giftcards/design-classic.png" alt="Roblox Classic Gift Card" />
+            </div>
+          </div>
+        </div>
+
+        <div class="gcs-form-col">
+          <h1>Choose your gift card</h1>
+          <p class="gcs-subtitle">All fields are required unless marked as optional.</p>
+
+          <div class="gcs-tabs" role="tablist" aria-label="Gift card delivery format">
+            <button type="button" class="gcs-tab" role="tab" data-gcs-format="digital" aria-selected="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="2.5" width="12" height="19" rx="2"/>
+                <path d="M10.5 18.5h3"/>
+                <rect x="13" y="7" width="8.5" height="6" rx="1" fill="#121215"/>
+                <path d="M13 9.5h8.5"/>
+              </svg>
+              <span>Digital gift card</span>
+            </button>
+            <button type="button" class="gcs-tab" role="tab" data-gcs-format="physical" aria-selected="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5 12 4l8 5.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/>
+                <path d="M4.5 10 12 15l7.5-5"/>
+              </svg>
+              <span>Physical gift card</span>
+            </button>
+            <button type="button" class="gcs-tab" role="tab" data-gcs-format="print" aria-selected="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 8V3.5h10V8"/>
+                <rect x="4" y="8" width="16" height="9" rx="1.5"/>
+                <path d="M7 14.5h10V20.5H7z" fill="#121215"/>
+                <path d="M9.5 17.5h5"/>
+              </svg>
+              <span>Print at home</span>
+            </button>
+          </div>
+
+          <h2 class="gcs-section-title">Choose gift card design</h2>
+          <div class="gcs-design-wrap">
+            <div class="gcs-design-strip" id="gcs-design-strip">
+              <button type="button" class="gcs-design-thumb" data-design-id="classic" data-design-name="Roblox Classic" data-preview-src="/assets/giftcards/design-classic.png" aria-label="Roblox Classic design" aria-pressed="true">
+                <img src="/assets/giftcards/design-classic.png" alt="Roblox Classic" />
+              </button>
+              <button type="button" class="gcs-design-thumb" data-design-id="holidays" data-design-name="Happy Holidays" data-preview-src="/assets/giftcards/design-holidays-full.svg" aria-label="Happy Holidays design" aria-pressed="false">
+                <img src="/assets/giftcards/design-holidays.png" alt="Happy Holidays" />
+              </button>
+              <button type="button" class="gcs-design-thumb" data-design-id="minimal" data-design-name="Minimal Dark" data-preview-src="/assets/giftcards/design-minimal-full.svg" aria-label="Minimal Dark design" aria-pressed="false">
+                <img src="/assets/giftcards/design-minimal.png" alt="Minimal Dark" />
+              </button>
+              <button type="button" class="gcs-design-thumb" data-design-id="birthday" data-design-name="Happy Birthday" data-preview-src="/assets/giftcards/design-birthday.svg" aria-label="Happy Birthday design" aria-pressed="false">
+                <img src="/assets/giftcards/design-birthday.svg" alt="Happy Birthday" />
+              </button>
+            </div>
+            <button type="button" class="gcs-carousel-next" id="gcs-design-next" aria-label="Next gift card design">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <hr class="gcs-divider" />
+
+          <div class="gcs-amount-head">
+            <h2 class="gcs-section-title">Choose an amount</h2>
+            <div class="gcs-currency-wrap">
+              <button type="button" class="gcs-currency-btn" id="gcs-currency-btn" aria-expanded="false" aria-haspopup="listbox">
+                <span id="gcs-currency-label">USD ($)</span>
+                <svg class="gcs-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="gcs-dropdown" id="gcs-currency-menu" role="listbox" aria-label="Currency" hidden>
+                <button type="button" role="option" data-currency="USD" aria-selected="true"><span>USD ($)</span><span>US Dollar</span></button>
+                <button type="button" role="option" data-currency="CAD" aria-selected="false"><span>CAD (CA$)</span><span>Canadian Dollar</span></button>
+                <button type="button" role="option" data-currency="GBP" aria-selected="false"><span>GBP (£)</span><span>British Pound</span></button>
+                <button type="button" role="option" data-currency="EUR" aria-selected="false"><span>EUR (€)</span><span>Euro</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gcs-amount-grid" id="gcs-amount-grid">
+            <button type="button" class="gcs-amount-btn" data-amount="10" aria-pressed="false">$10</button>
+            <button type="button" class="gcs-amount-btn" data-amount="15" aria-pressed="false">$15</button>
+            <button type="button" class="gcs-amount-btn" data-amount="20" aria-pressed="false">$20</button>
+            <button type="button" class="gcs-amount-btn" data-amount="25" aria-pressed="true">$25</button>
+            <button type="button" class="gcs-amount-btn" data-amount="50" aria-pressed="false">$50</button>
+            <button type="button" class="gcs-amount-btn" data-amount="100" aria-pressed="false">$100</button>
+          </div>
+
+          <button type="button" class="gcs-custom-btn" id="gcs-custom-btn" aria-expanded="false">Custom amount</button>
+          <div class="gcs-custom-wrap" id="gcs-custom-wrap" hidden>
+            <div class="gcs-custom-input-row">
+              <span class="gcs-custom-symbol" id="gcs-custom-symbol">$</span>
+              <input id="gcs-custom-input" type="number" min="10" max="500" step="1" placeholder="25" aria-label="Custom gift card amount" />
+            </div>
+            <p class="gcs-custom-hint" id="gcs-custom-hint">Enter an amount from $10 to $500.</p>
+          </div>
+
+          <hr class="gcs-divider" />
+
+          <div class="gcs-gift-row">
+            <span class="gcs-gift-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="4" rx="1"/>
+                <path d="M5 12h14v8.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/>
+                <path d="M12 8v13.5"/>
+                <path d="M12 8c-1.8 0-3.5-1.1-3.5-2.6A1.9 1.9 0 0 1 12 4.5c0 .9 0 3.5 0 3.5Z"/>
+                <path d="M12 8c1.8 0 3.5-1.1 3.5-2.6A1.9 1.9 0 0 0 12 4.5"/>
+              </svg>
+              <span>Is this a gift?</span>
+            </span>
+            <button type="button" class="gcs-switch" id="gcs-gift-toggle" role="switch" aria-checked="false" aria-label="Is this a gift?">
+              <span class="gcs-switch-thumb" aria-hidden="true"></span>
+              <span id="gcs-gift-toggle-text">No</span>
+            </button>
+          </div>
+
+          <div class="gcs-gift-fields" id="gcs-gift-fields" hidden>
+            <label class="gcs-field">
+              <span>Recipient Name</span>
+              <input id="gcs-recipient-name" type="text" maxlength="80" autocomplete="off" />
+            </label>
+            <label class="gcs-field">
+              <span>Recipient Email</span>
+              <input id="gcs-recipient-email" type="email" maxlength="120" placeholder="e.g. friend@abc.com" autocomplete="off" />
+            </label>
+            <label class="gcs-field">
+              <span>Gift Message (optional)</span>
+              <textarea id="gcs-gift-message" maxlength="200" placeholder="Add a personal note..."></textarea>
+            </label>
+          </div>
+
+          <hr class="gcs-divider" />
+
+          <div class="gcs-details-block">
+            <h2 class="gcs-section-title">Your details</h2>
+            <label class="gcs-field">
+              <span>Your Name</span>
+              <input id="gcs-buyer-name" type="text" maxlength="80" autocomplete="name" />
+            </label>
+            <label class="gcs-field">
+              <span>Your Email</span>
+              <input id="gcs-buyer-email" type="email" maxlength="120" placeholder="e.g. email@abc.com" autocomplete="email" />
+            </label>
+          </div>
+
+          <hr class="gcs-divider" />
+
+          <div class="gcs-qty-block">
+            <h2 class="gcs-section-title">Quantity</h2>
+            <div class="gcs-qty-stepper">
+              <button type="button" class="gcs-qty-btn" id="gcs-qty-minus" aria-label="Decrease quantity" disabled>−</button>
+              <input type="text" class="gcs-qty-box" id="gcs-qty-input" value="1" inputmode="numeric" aria-label="Gift card quantity" />
+              <button type="button" class="gcs-qty-btn" id="gcs-qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <p class="gcs-form-feedback" id="gcs-form-feedback" role="status" hidden></p>
+
+          <div class="gcs-actions">
+            <button type="button" class="gcs-btn-buy" id="gcs-buy-now">Buy Now</button>
+            <button type="button" class="gcs-btn-cart" id="gcs-add-cart">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roblox Gift Card Checkout Page -->
+    <section class="giftcard-checkout-page" id="giftcard-checkout-page" aria-label="Gift Card Checkout" aria-hidden="true">
+      <header class="gco-header">
+        <div class="gco-header-inner">
+          <button type="button" class="gco-brand" id="gco-brand-back" aria-label="Return to Roblox Gift Card Shop"><span>R</span><span class="gco-brand-o" aria-hidden="true"></span><span>BLOX</span></button>
+          <button type="button" class="gco-cart-btn" id="gco-cart-btn" aria-label="View shopping cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 3.5h2.2l2.1 10.6a1.5 1.5 0 0 0 1.5 1.2h9.4a1.5 1.5 0 0 0 1.4-1.1l1.7-6.7H6.2"/>
+              <circle cx="9.2" cy="19.5" r="1.4" fill="currentColor" stroke="none"/>
+              <circle cx="17.2" cy="19.5" r="1.4" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="gco-cart-badge" id="gco-cart-badge" hidden>0</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="gco-stage">
+        <div class="gco-grid">
+          <div class="gco-back-rail">
+            <button type="button" class="gco-back-btn" id="gco-back-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span>BACK</span>
+            </button>
+          </div>
+
+          <div class="gco-left-col">
+            <h1>Checkout</h1>
+            <p class="gco-sub">All fields are required unless marked as optional.</p>
+
+            <h2 class="gco-format-title" id="gco-format-title">Digital (1 gift card)</h2>
+            <div id="gco-items-list">
+              <div class="gco-item-row">
+                <div class="gco-item-thumb">
+                  <img id="gco-item-img" src="/assets/giftcards/design-classic.png" alt="Roblox Gift Card" />
+                </div>
+                <div class="gco-item-meta">
+                  <strong id="gco-item-to">To: You</strong>
+                  <span id="gco-item-email">rosewonder456@gmail.com</span>
+                  <small id="gco-item-desc">$100 gift card x 1</small>
+                </div>
+                <div class="gco-item-price" id="gco-item-price">$100</div>
+              </div>
+            </div>
+
+            <hr class="gco-divider gco-divider-sm" />
+
+            <h2 class="gco-section-head">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+                <path d="M2.5 10h19"/>
+              </svg>
+              <span>Payment options</span>
+            </h2>
+
+            <div class="gco-pay-box">
+              <div class="gco-pay-row is-unavailable">
+                <div class="gco-pay-radio-label" aria-disabled="true">
+                  <span class="gco-radio-dot" aria-hidden="true"></span>
+                  <span class="gco-gpay-pill" aria-hidden="true">
+                    <svg viewBox="0 0 60 24">
+                      <path fill="#4285F4" d="M14.6 12.2c0-.6-.1-1.2-.2-1.8H8.6v3.4h3.4c-.1.8-.6 1.5-1.3 1.9v1.6h2.1c1.2-1.1 1.8-2.9 1.8-5.1Z"/>
+                      <path fill="#34A853" d="M8.6 18.2c1.7 0 3.1-.6 4.2-1.5l-2.1-1.6c-.6.4-1.3.6-2.1.6-1.6 0-3-1.1-3.5-2.6H3v1.7c1.1 2.1 3.2 3.4 5.6 3.4Z"/>
+                      <path fill="#FBBC05" d="M5.1 13.1c-.1-.4-.2-.8-.2-1.1s.1-.8.2-1.1V9.2H3c-.4.9-.7 1.8-.7 2.8s.3 1.9.7 2.8l2.1-1.7Z"/>
+                      <path fill="#EA4335" d="M8.6 8.3c.9 0 1.7.3 2.4.9l1.8-1.8C11.7 6.4 10.3 5.8 8.6 5.8 6.2 5.8 4.1 7.1 3 9.2l2.1 1.7c.5-1.5 1.9-2.6 3.5-2.6Z"/>
+                      <text x="19" y="16" fill="#5f6368" font-family="Roboto, Arial, sans-serif" font-size="11.5" font-weight="500">Pay</text>
+                    </svg>
+                  </span>
+                  <span class="gco-pay-title">Google Pay</span>
+                </div>
+                <p class="gco-unavail-msg">This payment option is currently unavailable. Please use a different payment option</p>
+              </div>
+
+              <div class="gco-pay-row" id="gco-row-paypal">
+                <label class="gco-pay-radio-label">
+                  <input type="radio" name="gco-payment" value="paypal" id="gco-radio-paypal" hidden />
+                  <span class="gco-radio-dot" id="gco-dot-paypal" aria-hidden="true"></span>
+                  <span class="gco-paypal-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path fill="#003087" d="M7.5 20H4.8l1.7-11h5.6c2.6 0 4.2 1.3 3.9 3.7-.3 2.6-2.2 4-5 4H9l-.5 3.3Z"/>
+                      <path fill="#0070ba" d="M10.4 20H8.1l1.2-8h4.5c2 0 3.2 1 2.9 3-.3 2.1-1.9 3.2-4.1 3.2h-1.8l-.4 1.8Z"/>
+                    </svg>
+                  </span>
+                  <span class="gco-pay-title">PayPal</span>
+                </label>
+                <div class="gco-paypal-panel" id="gco-paypal-panel" hidden>
+                  <div class="gco-paypal-note">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="4" y="11" width="16" height="10" rx="2"/>
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                    </svg>
+                    <span>Sign in to PayPal to review and authorize the payment</span>
+                  </div>
+                  <button type="button" class="gco-paypal-auth-btn" id="gco-paypal-auth-btn" aria-label="PayPal">
+                    <svg viewBox="0 0 100 26">
+                      <text x="50" y="19" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="17" font-style="italic" font-weight="800">
+                        <tspan fill="#003087">Pay</tspan><tspan fill="#0079c1">Pal</tspan>
+                      </text>
+                    </svg>
+                  </button>
+                  <p class="gco-paypal-status" id="gco-paypal-status" hidden>PayPal payment authorized. Click Place My Order below.</p>
+                </div>
+              </div>
+
+              <div class="gco-billing-block" id="gco-billing-block">
+                <h3>Billing Information</h3>
+                <label class="gco-field">
+                  <span>Phone number</span>
+                  <input id="gco-phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" />
+                </label>
+              </div>
+
+              <div class="gco-pay-row" id="gco-row-card">
+                <label class="gco-pay-radio-label">
+                  <input type="radio" name="gco-payment" value="card" id="gco-radio-card" checked hidden />
+                  <span class="gco-radio-dot is-checked" id="gco-dot-card" aria-hidden="true"></span>
+                  <span class="gco-card-icon-pill" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="2" y="5" width="20" height="14" rx="2" fill="#18191d"/>
+                      <rect x="2" y="8" width="20" height="3" fill="#ffffff"/>
+                    </svg>
+                  </span>
+                  <span class="gco-pay-title">Credit/Debit card</span>
+                </label>
+
+                <div class="gco-card-panel" id="gco-card-panel">
+                  <div class="gco-card-brands" aria-hidden="true">
+                    <span class="gco-brand-chip">VISA</span>
+                    <span class="gco-brand-chip mc"><svg viewBox="0 0 24 14" width="20" height="12"><circle cx="8" cy="7" r="6" fill="#eb001b"/><circle cx="16" cy="7" r="6" fill="#f79e1b" fill-opacity="0.88"/></svg></span>
+                    <span class="gco-brand-chip amex">AMEX</span>
+                    <span class="gco-brand-chip discover">DISCOVER</span>
+                    <span class="gco-brand-chip jcb">JCB</span>
+                    <span class="gco-brand-chip diners">DC</span>
+                    <span class="gco-brand-chip union">UnionPay</span>
+                  </div>
+
+                  <label class="gco-field">
+                    <span>Card number</span>
+                    <input id="gco-card-number" type="text" inputmode="numeric" maxlength="23" placeholder="Card number" autocomplete="cc-number" />
+                  </label>
+
+                  <div class="gco-field-row">
+                    <label class="gco-field">
+                      <span>Exp date (MM/YY)</span>
+                      <input id="gco-card-exp" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp" />
+                    </label>
+                    <label class="gco-field">
+                      <span>CVV/CVC</span>
+                      <input id="gco-card-cvv" type="text" inputmode="numeric" maxlength="4" placeholder="3 or 4 digits" autocomplete="cc-csc" />
+                    </label>
+                  </div>
+
+                  <label class="gco-field">
+                    <span>Name on card</span>
+                    <input id="gco-card-name" type="text" maxlength="80" placeholder="John Doe" autocomplete="cc-name" />
+                  </label>
+
+                  <label class="gco-field">
+                    <span>Country</span>
+                    <select id="gco-country" autocomplete="country-name">
+                      <option value="United States" selected>United States</option>
+                      <option value="Canada">Canada</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="Australia">Australia</option>
+                      <option value="Germany">Germany</option>
+                      <option value="France">France</option>
+                    </select>
+                  </label>
+
+                  <label class="gco-field">
+                    <span>Street address</span>
+                    <input id="gco-street" type="text" maxlength="120" placeholder="Street address" autocomplete="street-address" />
+                  </label>
+
+                  <label class="gco-field">
+                    <span>Street address 2 (optional)</span>
+                    <input id="gco-street2" type="text" maxlength="120" placeholder="Street address 2 (optional)" autocomplete="address-line2" />
+                  </label>
+
+                  <label class="gco-field">
+                    <span>City</span>
+                    <input id="gco-city" type="text" maxlength="80" placeholder="City" autocomplete="address-level2" />
+                  </label>
+
+                  <label class="gco-field">
+                    <span>State</span>
+                    <select id="gco-state" autocomplete="address-level1">
+                      <option value="">- Select state -</option>
+                      <option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option>
+                      <option value="CA">Californ
+... (23 KB left)
