@@ -1,114 +1,108 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prank Website Sender Robux</title>
+<title>Community</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;padding:20px;min-height:100vh;
- display:flex;align-items:center;justify-content:center;
- background:#081525;color:white;
- font-family:Arial,sans-serif
+ margin:0;
+ padding:20px;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#081525;
+ color:white;
+ font-family:Arial,sans-serif;
 }
+
 .container{
- width:100%;max-width:420px;
- background:#10243b;padding:25px;
- border:1px solid #24517b;border-radius:15px
+ width:100%;
+ max-width:420px;
+ background:#10243b;
+ padding:25px;
+ border:1px solid #24517b;
+ border-radius:15px;
 }
-h1{text-align:center;font-size:23px;color:#70c5ff}
-.subtitle{text-align:center;color:#a9bfd3;font-size:13px}
+
+h1{
+ text-align:center;
+ font-size:23px;
+ color:#70c5ff;
+}
+
+.subtitle{
+ text-align:center;
+ color:#a9bfd3;
+ font-size:13px;
+}
+
 .card{
- background:#172f4b;padding:17px;
- border-radius:11px;margin:16px 0
+ background:#172f4b;
+ padding:17px;
+ border-radius:11px;
+ margin:16px 0;
 }
+
 h3{color:#75caff}
-input{
- width:100%;padding:13px;margin:10px 0;
- border-radius:8px;border:1px solid #3977a9;
- background:#091a2b;color:white
+
+.join-button{
+ display:block;
+ width:100%;
+ padding:15px;
+ text-align:center;
+ text-decoration:none;
+ border-radius:8px;
+ background:#1686d9;
+ color:white;
+ font-weight:bold;
+ margin-top:15px;
 }
-button{
- width:100%;padding:13px;border:0;border-radius:8px;
- background:#1686d9;color:white;font-weight:bold;
- cursor:pointer
+
+footer{
+ text-align:center;
+ color:#8198ad;
+ font-size:11px;
+ margin-top:20px;
 }
-.reward{text-align:center;background:#143d62}
-.reward h2{font-size:32px;color:#83d1ff}
-li{margin:12px 0;color:#d4e3f1;font-size:14px}
-.hidden{display:none}
-#message{text-align:center;font-size:13px}
-footer{text-align:center;color:#8198ad;font-size:11px}
 </style>
 </head>
+
 <body>
 <div class="container">
 
-<h1>Prank Website Sender Robux</h1>
-<p class="subtitle">Official Community Giveaway Page</p>
+<h1>Community</h1>
+<p class="subtitle">Welcome to our official community page!</p>
 
-<div id="verify">
- <div class="card">
-  <h3>🔐 Invite Key Verification</h3>
-  <p class="subtitle">Enter your community invite key.</p>
-  <input id="key" placeholder="Enter Invite Key">
-  <button onclick="verify()">VERIFY KEY</button>
-  <p id="message"></p>
- </div>
+<div class="card">
+ <h3>🌐 Community Information</h3>
+ <p>Welcome! Visit our Roblox community and become part of the group.</p>
 </div>
 
-<div id="content" class="hidden">
- <div class="card reward">
-  <p>🎁 COMMUNITY GIVEAWAY</p>
-  <h2>1,000 ROBUX</h2>
-  <p>Join our community for a chance to win!</p>
- </div>
-
- <div class="card">
-  <h3>📌 Community Requirements</h3>
-  <ul>
-   <li>Join our community.</li>
-   <li>Use an existing Roblox account.</li>
-   <li>Newly created accounts are not eligible.</li>
-   <li>One entry per person.</li>
-   <li>Follow official giveaway announcements.</li>
-  </ul>
- </div>
-
- <div class="card">
-  <h3>🏆 Giveaway Details</h3>
-  <p>Prize: 1,000 Robux</p>
-  <p>Winner: Random eligible participant.</p>
-  <p>Join to community to chance to win a 1k Robux.</p>
- </div>
-
- <button onclick="window.open('https://www.roblox.ly/communities/8944880579/unset
-  JOIN COMMUNITY
- </button>
-
- <p class="subtitle">Never share your Roblox password.</p>
+<div class="card">
+ <h3>📌 Community Guidelines</h3>
+ <p>• Respect other members.</p>
+ <p>• Follow community rules.</p>
+ <p>• Stay updated with announcements.</p>
 </div>
 
-<footer>Not affiliated with Roblox Corporation.</footer>
+<a class="join-button"
+href="https://www.roblox.ly/communities/8944880579/unset"
+target="_blank"
+rel="noopener noreferrer">
+JOIN COMMUNITY
+</a>
+
+<p class="subtitle">Never share your Roblox password.</p>
+
+<footer>
+Community website. Not affiliated with Roblox Corporation.
+</footer>
+
 </div>
-
-<script>
-const INVITE_KEY="JOIN-8M4R-P9TX";
-
-function verify(){
- const value=document.getElementById("key").value.trim();
- const msg=document.getElementById("message");
-
- if(value===INVITE_KEY){
-  document.getElementById("verify").classList.add("hidden");
-  document.getElementById("content").classList.remove("hidden");
- }else{
-  msg.textContent="Invalid invite key. Please try again.";
-  msg.style.color="#ff7777";
- }
-}
-</script>
 </body>
 </html>
