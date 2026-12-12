@@ -2,107 +2,402 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Community</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Access</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- padding:20px;
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- background:#081525;
- color:white;
- font-family:Arial,sans-serif;
+* {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
 }
 
-.container{
- width:100%;
- max-width:420px;
- background:#10243b;
- padding:25px;
- border:1px solid #24517b;
- border-radius:15px;
+body {
+ min-height: 100vh;
+ padding: 20px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ background: radial-gradient(circle at top, #123e72, #050b18 70%);
+ color: white;
+ font-family: Arial, sans-serif;
 }
 
-h1{
- text-align:center;
- font-size:23px;
- color:#70c5ff;
+.container {
+ width: 100%;
+ max-width: 440px;
+ padding: 25px 21px;
+ border-radius: 22px;
+ background: #0d1f36;
+ border: 1px solid #285b91;
+ box-shadow: 0 0 35px #0878ed25;
 }
 
-.subtitle{
- text-align:center;
- color:#a9bfd3;
- font-size:13px;
+.hidden {
+ display: none !important;
 }
 
-.card{
- background:#172f4b;
- padding:17px;
- border-radius:11px;
- margin:16px 0;
+.header {
+ text-align: center;
+ margin-bottom: 22px;
 }
 
-h3{color:#75caff}
-
-.join-button{
- display:block;
- width:100%;
- padding:15px;
- text-align:center;
- text-decoration:none;
- border-radius:8px;
- background:#1686d9;
- color:white;
- font-weight:bold;
- margin-top:15px;
+.logo {
+ width: 70px;
+ height: 70px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ margin: 0 auto 15px;
+ border-radius: 20px;
+ background: linear-gradient(135deg,#168aff,#0750bd);
+ font-size: 32px;
 }
 
-footer{
- text-align:center;
- color:#8198ad;
- font-size:11px;
- margin-top:20px;
+h1 {
+ font-size: 23px;
+}
+
+.subtitle {
+ color: #91abc8;
+ font-size: 12px;
+ margin-top: 9px;
+ line-height: 1.6;
+}
+
+.step {
+ display: inline-block;
+ padding: 7px 13px;
+ border-radius: 20px;
+ background: #123b60;
+ color: #79c8ff;
+ font-size: 11px;
+ margin-bottom: 15px;
+}
+
+.card {
+ background: #10243b;
+ border: 1px solid #234668;
+ padding: 19px;
+ border-radius: 15px;
+ margin-bottom: 15px;
+}
+
+.card h3 {
+ color: #75caff;
+ font-size: 15px;
+ margin-bottom: 13px;
+}
+
+.card p {
+ color: #bdcde0;
+ font-size: 13px;
+ line-height: 1.9;
+}
+
+input {
+ width: 100%;
+ padding: 14px;
+ margin-top: 15px;
+ background: #08182a;
+ border: 1px solid #3977a9;
+ border-radius: 9px;
+ color: white;
+ outline: none;
+ font-size: 14px;
+}
+
+button, .join-button {
+ display: block;
+ width: 100%;
+ padding: 15px;
+ border: none;
+ border-radius: 10px;
+ background: linear-gradient(90deg,#0878ed,#20a5ff);
+ color: white;
+ font-size: 14px;
+ font-weight: bold;
+ text-align: center;
+ text-decoration: none;
+ cursor: pointer;
+ margin-top: 13px;
+}
+
+button:active, .join-button:active {
+ transform: scale(.98);
+}
+
+.message {
+ text-align: center;
+ font-size: 12px;
+ margin-top: 12px;
+}
+
+.progress {
+ height: 6px;
+ width: 100%;
+ background: #19314c;
+ border-radius: 20px;
+ overflow: hidden;
+ margin-top: 20px;
+}
+
+.progress-bar {
+ height: 100%;
+ width: 0%;
+ background: #27a6ff;
+ box-shadow: 0 0 12px #27a6ff;
+}
+
+.spinner {
+ width: 60px;
+ height: 60px;
+ border: 4px solid #193b5d;
+ border-top: 4px solid #27a6ff;
+ border-radius: 50%;
+ animation: spin .8s linear infinite;
+ margin: 20px auto;
+}
+
+@keyframes spin {
+ to { transform: rotate(360deg); }
+}
+
+.loading {
+ text-align: center;
+ padding: 30px 10px;
+}
+
+.loading h2 {
+ font-size: 20px;
+ letter-spacing: 2px;
+}
+
+#percentage {
+ color: #76caff;
+ margin-top: 12px;
+ font-size: 13px;
+}
+
+.rule {
+ margin: 12px 0;
+ padding: 12px;
+ background: #0b1b30;
+ border-radius: 9px;
+ color: #d4e3f1;
+ font-size: 13px;
+ line-height: 1.6;
+}
+
+footer {
+ text-align: center;
+ color: #718ba8;
+ font-size: 10px;
+ margin-top: 20px;
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<h1>Community</h1>
-<p class="subtitle">Welcome to our official community page!</p>
+<!-- STEP 1 -->
+<section id="step1" class="loading">
+ <div class="logo">🌐</div>
+ <h2>COMMUNITY</h2>
+ <p class="subtitle">Loading community website...</p>
 
-<div class="card">
- <h3>🌐 Community Information</h3>
- <p>Welcome! Visit our Roblox community and become part of the group.</p>
-</div>
+ <div class="spinner"></div>
 
-<div class="card">
- <h3>📌 Community Guidelines</h3>
- <p>• Respect other members.</p>
- <p>• Follow community rules.</p>
- <p>• Stay updated with announcements.</p>
-</div>
+ <div class="progress">
+  <div class="progress-bar" id="bar"></div>
+ </div>
 
-<a class="join-button"
-href="https://www.roblox.ly/communities/8944880579/unset"
-target="_blank"
-rel="noopener noreferrer">
-JOIN COMMUNITY
-</a>
+ <p id="percentage">0%</p>
+ <p class="subtitle">Please wait while the page loads.</p>
+</section>
 
-<p class="subtitle">Never share your Roblox password.</p>
+<!-- STEP 2 -->
+<section id="step2" class="hidden">
+ <div class="header">
+  <div class="logo">🔐</div>
+  <span class="step">STEP 2 OF 4</span>
+  <h1>INVITE VERIFICATION</h1>
+  <p class="subtitle">
+   Enter your community website access code.
+  </p>
+ </div>
+
+ <div class="card">
+  <h3>🔑 Invite Code</h3>
+  <p>Enter the access code to continue.</p>
+
+  <input
+   type="text"
+   id="invite"
+   placeholder="Enter Invite Code"
+   autocomplete="off"
+  >
+
+  <button onclick="verifyCode()">
+   VERIFY CODE →
+  </button>
+
+  <p class="message" id="codeMessage"></p>
+ </div>
+</section>
+
+<!-- STEP 3 -->
+<section id="step3" class="hidden">
+ <div class="header">
+  <div class="logo">📋</div>
+  <span class="step">STEP 3 OF 4</span>
+  <h1>COMMUNITY RULES</h1>
+  <p class="subtitle">
+   Please read the community guidelines.
+  </p>
+ </div>
+
+ <div class="card">
+  <h3>📌 Community Guidelines</h3>
+
+  <div class="rule">
+   ❌ Bawal ang bagong gawang account.
+  </div>
+
+  <div class="rule">
+   ❌ Bawal ang beacon avatar.
+  </div>
+
+  <div class="rule">
+   ✅ Respect all community members.
+  </div>
+
+  <div class="rule">
+   ✅ Follow the community guidelines.
+  </div>
+
+  <div class="rule">
+   🔒 Never share your password or verification codes.
+  </div>
+
+  <label style="display:block;margin-top:15px;font-size:13px;color:#c4d8ed;">
+   <input type="checkbox" id="agree"
+    style="width:auto;margin-right:8px;">
+   I have read and understood the rules.
+  </label>
+
+  <button onclick="continueRules()">
+   CONTINUE →
+  </button>
+
+  <p class="message" id="rulesMessage"></p>
+ </div>
+</section>
+
+<!-- STEP 4 -->
+<section id="step4" class="hidden">
+ <div class="header">
+  <div class="logo">🌐</div>
+  <span class="step">STEP 4 OF 4</span>
+  <h1>JOIN COMMUNITY</h1>
+  <p class="subtitle">
+   You have completed the website access steps.
+  </p>
+ </div>
+
+ <div class="card">
+  <h3>🎮 Community Access</h3>
+  <p>
+   Visit our community using the button below.
+   You will be redirected to the community destination.
+  </p>
+ </div>
+
+ <a class="join-button"
+  href="https://www.roblox.ly/communities/8944880579/unset"
+  target="_blank"
+  rel="noopener noreferrer">
+  JOIN COMMUNITY →
+ </a>
+
+ <p class="subtitle" style="text-align:center;margin-top:16px;">
+  This is an independent community website.
+  
+ </p>
+</section>
 
 <footer>
-Community website. Not affiliated with Roblox Corporation.
+ Community Access Website
 </footer>
 
 </div>
+
+<script>
+const INVITE_CODE = "JOIN-8M4R-P9TX";
+
+function showStep(id) {
+ document.querySelectorAll("section").forEach(section => {
+  section.classList.add("hidden");
+ });
+
+ document.getElementById(id).classList.remove("hidden");
+}
+
+// STEP 1: 50 SECOND LOADING
+let progress = 0;
+
+const loadingTimer = setInterval(() => {
+ progress++;
+
+ document.getElementById("bar").style.width =
+  progress + "%";
+
+ document.getElementById("percentage").textContent =
+  progress + "%";
+
+ if(progress >= 100) {
+  clearInterval(loadingTimer);
+  showStep("step2");
+ }
+}, 500);
+
+// STEP 2: INVITE VERIFICATION
+function verifyCode() {
+ const value = document
+  .getElementById("invite")
+  .value.trim();
+
+ const message = document.getElementById("codeMessage");
+
+ if(value === INVITE_CODE) {
+  message.style.color = "#65e6ad";
+  message.textContent = "Access code accepted.";
+
+  setTimeout(() => {
+   showStep("step3");
+  }, 700);
+ } else {
+  message.style.color = "#ff7777";
+  message.textContent = "Invalid invite code. Try again.";
+ }
+}
+
+// STEP 3: COMMUNITY RULES
+function continueRules() {
+ const agree = document.getElementById("agree");
+ const message = document.getElementById("rulesMessage");
+
+ if(!agree.checked) {
+  message.style.color = "#ff7777";
+  message.textContent = "Please read and accept the rules first.";
+  return;
+ }
+
+ showStep("step4");
+}
+</script>
+
 </body>
 </html>
